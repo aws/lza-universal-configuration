@@ -171,7 +171,7 @@ def _lza_kms_condition() -> dict[str, dict[str, str | list[str]]]:
 
 def _control_tower_logs_bucket_objects(LogArchive_account: LogArchiveAccount) -> str:
     partition = Settings().cats_deployment_settings.partition
-    return f"arn:{partition}:s3:::aws-controltower-logs-{LogArchive_account.account_id}-{lza_config().home_region}/*"
+    return f"arn:{partition}:s3:::aws-controltower-*logs-{LogArchive_account.account_id}-*/*"
 
 
 def _assert_control_statement(
